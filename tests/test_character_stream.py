@@ -5,12 +5,12 @@
 Requirements: 1.2, 9.5
 """
 
-import pytest
+import unittest
 from src.character_stream import CharacterStream
 from src.token import Position
 
 
-class TestCharacterStreamBasics:
+class TestCharacterStreamBasics(unittest.TestCase):
     """Тесты базовой функциональности CharacterStream"""
     
     def test_empty_source(self):
@@ -37,7 +37,7 @@ class TestCharacterStreamBasics:
         assert stream.is_at_end()
 
 
-class TestCharacterStreamPeek:
+class TestCharacterStreamPeek(unittest.TestCase):
     """Тесты функции peek"""
     
     def test_peek_without_advance(self):
@@ -66,7 +66,7 @@ class TestCharacterStreamPeek:
         assert stream.peek(2) is None
 
 
-class TestCharacterStreamPositions:
+class TestCharacterStreamPositions(unittest.TestCase):
     """Тесты отслеживания позиций"""
     
     def test_initial_position(self):
@@ -156,7 +156,7 @@ class TestCharacterStreamPositions:
         assert pos.line == 4 and pos.column == 1
 
 
-class TestCharacterStreamEndOfStream:
+class TestCharacterStreamEndOfStream(unittest.TestCase):
     """Тесты обработки конца потока"""
     
     def test_is_at_end_empty(self):
@@ -192,7 +192,7 @@ class TestCharacterStreamEndOfStream:
         assert stream.peek(1) is None
 
 
-class TestCharacterStreamRealWorldScenarios:
+class TestCharacterStreamRealWorldScenarios(unittest.TestCase):
     """Тесты с реальными сценариями использования"""
     
     def test_java_code_snippet(self):

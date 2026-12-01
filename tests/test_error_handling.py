@@ -11,12 +11,12 @@
 - Формирование сообщений об ошибках с позициями
 """
 
-import pytest
+import unittest
 from src.lexer import Lexer, ErrorHandler
 from src.token import TokenType
 
 
-class TestErrorHandler:
+class TestErrorHandler(unittest.TestCase):
     """Тесты для класса ErrorHandler"""
     
     def test_error_handler_creation(self):
@@ -63,7 +63,7 @@ class TestErrorHandler:
         assert handler.get_errors() == []
 
 
-class TestInvalidCharacters:
+class TestInvalidCharacters(unittest.TestCase):
     """Тесты для обработки недопустимых символов"""
     
     def test_invalid_character_hash(self):
@@ -98,7 +98,7 @@ class TestInvalidCharacters:
         assert any("Invalid character '`'" in e for e in errors)
 
 
-class TestUnterminatedStringLiterals:
+class TestUnterminatedStringLiterals(unittest.TestCase):
     """Тесты для обработки незакрытых строковых литералов"""
     
     def test_unterminated_string_simple(self):
@@ -135,7 +135,7 @@ class TestUnterminatedStringLiterals:
         assert "Unterminated string literal" in lexer.get_errors()[0]
 
 
-class TestUnterminatedCharLiterals:
+class TestUnterminatedCharLiterals(unittest.TestCase):
     """Тесты для обработки незакрытых символьных литералов"""
     
     def test_unterminated_char_simple(self):
@@ -172,7 +172,7 @@ class TestUnterminatedCharLiterals:
         assert "Unterminated character literal" in lexer.get_errors()[0]
 
 
-class TestInvalidEscapeSequences:
+class TestInvalidEscapeSequences(unittest.TestCase):
     """Тесты для обработки недопустимых escape-последовательностей"""
     
     def test_invalid_escape_in_string(self):
@@ -225,7 +225,7 @@ class TestInvalidEscapeSequences:
         assert not lexer.has_errors()
 
 
-class TestUnterminatedComments:
+class TestUnterminatedComments(unittest.TestCase):
     """Тесты для обработки незакрытых многострочных комментариев"""
     
     def test_unterminated_comment_simple(self):
@@ -255,7 +255,7 @@ class TestUnterminatedComments:
         assert not lexer.has_errors()
 
 
-class TestErrorRecovery:
+class TestErrorRecovery(unittest.TestCase):
     """Тесты для проверки продолжения анализа после ошибок"""
     
     def test_continues_after_invalid_char(self):
@@ -318,7 +318,7 @@ boolean ok = true;'''
         assert lexer.has_errors()
 
 
-class TestErrorMessageFormat:
+class TestErrorMessageFormat(unittest.TestCase):
     """Тесты для проверки формата сообщений об ошибках"""
     
     def test_error_message_contains_position(self):
@@ -364,7 +364,7 @@ boolean ok = true;'''
         assert "2:" in errors[0]
 
 
-class TestEdgeCases:
+class TestEdgeCases(unittest.TestCase):
     """Тесты для граничных случаев"""
     
     def test_empty_string_no_errors(self):
@@ -402,4 +402,4 @@ class TestEdgeCases:
 
 
 if __name__ == "__main__":
-    pytest.main([__file__, "-v"])
+    unittest.main()
